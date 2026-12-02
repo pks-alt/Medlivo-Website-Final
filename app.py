@@ -10,6 +10,7 @@ from google.auth import default as google_auth_default
 from googleapiclient.discovery import build
 import json
 import threading
+import urllib.parse
 import urllib.request
 
 import anthropic
@@ -24,6 +25,8 @@ ALLOWED_ORIGINS = {
 }
 CORS(app, resources={r"/api/*": {"origins": list(ALLOWED_ORIGINS)}})
 
+RECRUIT_AI_URL = os.getenv("RECRUIT_AI_URL", "").rstrip("/")
+RECRUIT_AI_LEADS_TOKEN = os.getenv("RECRUIT_AI_LEADS_TOKEN", "")
 ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 JOBS_URL = os.getenv("PUBLIC_JOBS_URL", "https://storage.googleapis.com/medlivo-site-jobs/jobs.json")
 GOOGLE_SHEET_ID = os.getenv("GOOGLE_SHEET_ID", "1gqhLy5RnmpNM33HE_4JvecO7lKfZEDiVgrLDzEUa_ac")
@@ -150,6 +153,40 @@ def protect_api():
 def health():
     return jsonify({"ok": True, "service": "medlivo-ai-agent"})
 
+# ---------------- Hand-off to Recruit AI (separate system, best effort) ----------------
+def _recruit_ai_id_token(audience):
+    """Identity token for this Cloud Run service, so the private Recruit AI API accepts the call."""
+    req = urllib.request.Request(
+        "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience="
+        + urllib.parse.quote(audience, safe=""),
+        headers={"Metadata-Flavor": "Google"})
+    with urllib.request.urlopen(req, timeout=3) as r:
+        return r.read().decode("utf-8")
+
+def _send_to_recruit_ai(payload):
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        RECRUIT_AI_URL + "/internal/website-leads", data=body, method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + _recruit_ai_id_token(RECRUIT_AI_URL),
+            "X-Website-Leads-Token": RECRUIT_AI_LEADS_TOKEN,
+        })
+    with urllib.request.urlopen(req, timeout=8) as r:
+        return r.status
+
+def _forward_lead(payload):
+    """Send a saved lead to Recruit AI without making the visitor wait. The Google Sheet stays the
+    record until Recruit AI has a leads screen, so a failure here only logs the lead reference."""
+    if not RECRUIT_AI_URL or not RECRUIT_AI_LEADS_TOKEN:
+        return
+    def run():
+        try:
+            _send_to_recruit_ai(payload)
+        except Exception:
+            app.logger.warning("recruit ai hand-off failed for %s", payload.get("external_ref"))
+    threading.Thread(target=run, daemon=True).start()
+
 def save_client_lead(d):
     required = ["organization", "contactName", "workEmail", "role", "location"]
     missing = [k for k in required if not _clean(d.get(k))]
@@ -184,6 +221,15 @@ def save_client_lead(d):
         now,
     ]
     _append_row("Client Leads", row)
+    _forward_lead({
+        "external_ref": lead_id, "lead_type": "client", "source": _clean(d.get("source", "Ask Medlivo")),
+        "name": _clean(d.get("contactName")), "email": _clean(d.get("workEmail"), 254),
+        "phone": _clean(d.get("phone"), 50), "organization": _clean(d.get("organization")),
+        "division": _clean(d.get("division")), "summary": summary,
+        "details": {"role": _clean(d.get("role")), "location": _clean(d.get("location")),
+                    "startTiming": _clean(d.get("startTiming")), "numberNeeded": _clean(d.get("numberNeeded"), 50),
+                    "notes": notes, "assignedTeam": assigned_team},
+    })
     return {"ok": True, "leadId": lead_id, "assignedTeam": assigned_team, "summary": summary}, 200
 
 def save_clinician_lead(d):
@@ -218,6 +264,15 @@ def save_clinician_lead(d):
         now,
     ]
     _append_row("Clinician Leads", row)
+    _forward_lead({
+        "external_ref": lead_id, "lead_type": "clinician", "source": _clean(d.get("source", "Ask Medlivo")),
+        "name": _clean(d.get("name")), "email": _clean(d.get("email"), 254), "phone": _clean(d.get("phone"), 50),
+        "division": _clean(d.get("division")), "summary": summary,
+        "details": {"profession": _clean(d.get("profession")), "specialty": _clean(d.get("specialty")),
+                    "preferredLocations": _clean(d.get("preferredLocations")), "travelLocal": _clean(d.get("travelLocal")),
+                    "availability": _clean(d.get("availability")), "resumeLink": _clean(d.get("resumeLink"), 1000),
+                    "assignedRecruiter": assigned_recruiter},
+    })
     return {"ok": True, "leadId": lead_id, "assignedRecruiter": assigned_recruiter, "summary": summary}, 200
 
 # ---------------- Live jobs (public jobs.json, cached) ----------------

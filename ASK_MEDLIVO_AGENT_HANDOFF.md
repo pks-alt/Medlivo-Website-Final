@@ -148,3 +148,9 @@ Recommended:
 - Tools: `search_jobs` (reads the public jobs.json, 5 minute cache), `submit_staffing_request`, `submit_candidate_interest` (reuse the existing Google Sheet lead logic; model confirms details with the visitor first).
 - Without a key the service returns a safe fallback with links.
 - Widget is injected by `assets/js/medlivo-agent.js` on every page; chat history lives in sessionStorage only.
+
+## Hand-off to Recruit AI (leads)
+- After a lead is saved to the Google Sheet, the chat service also sends it to Recruit AI (`POST {RECRUIT_AI_URL}/internal/website-leads`) in the background. It signs the call with this service's Google identity and the `X-Website-Leads-Token` header.
+- Settings on the Cloud Run service: `RECRUIT_AI_URL`, `RECRUIT_AI_LEADS_TOKEN`. If either is missing, nothing is sent.
+- A failed hand-off never affects the visitor or the Sheet; it logs only the lead reference. The Sheet stays the record until Recruit AI has a leads screen.
+- The two systems stay separate codebases; this one call is the only link besides the public jobs file.
