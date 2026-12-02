@@ -497,8 +497,20 @@
   locationInput.addEventListener('change',()=>render(true));
   render();
   searchReady=true;
+  // If the list is missing or older than 6 hours, show a plain notice instead of possibly filled jobs.
+  const MAX_JOB_AGE_MS=6*60*60*1000;
+  function showJobsNotice(){
+    if(qs("#jobsFreshnessNotice"))return;
+    const note=document.createElement("p");
+    note.id="jobsFreshnessNotice";note.className="jobs-preview-note";note.setAttribute("role","status");
+    note.textContent="Our job list is being refreshed and may not show every opening right now. Please contact a Medlivo recruiter, or ask Medlivo in the chat, about current availability.";
+    const head=qs(".jobs-results-head");
+    if(head&&head.parentNode)head.parentNode.insertBefore(note,head);
+  }
   fetch(JOBS_URL,{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(new Error("jobs unavailable"))).then(data=>{
+    const made=Date.parse(data&&data.generated_at);
+    if(!Number.isFinite(made)||Date.now()-made>MAX_JOB_AGE_MS){showJobsNotice();return;}
     (Array.isArray(data.jobs)?data.jobs:[]).forEach(j=>jobs.push(mapPublicJob(j)));
     render();
-  }).catch(()=>{});
+  }).catch(showJobsNotice);
 })();

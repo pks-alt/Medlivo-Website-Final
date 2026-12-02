@@ -1,5 +1,5 @@
 {
-  "build_id": "leads-to-recruit-ai-20261202",
+  "build_id": "old-urls-stale-guard-20261202",
   "repository": "pks-alt/Medlivo-Website-Final",
   "source_policy": "One root version per page, all assets local. No runtime or ongoing build dependency on the old repository.",
   "initial_import_commit": "ec962a7bb7850cd6bfe7805664ca15a4261b508e",
@@ -128,7 +128,7 @@
     "assets/js/navigation-dropdowns.js": "53d90c3720300ff27162f27ce02c155c0b01cae856db4de7c6a2fb22a61f9bcb",
     "assets/js/navigation-menu.js": "a880e0fe96f1b3efdd91549ef5dd9aa6e81717a14f08fc12f8688ba75e7648c6",
     "assets/js/request-staff-1.js": "ff8b208b7d9076fda916c6d1ea483b416c61abac11044cd3d613de1eb35c7b9d",
-    "assets/js/search-jobs-3.js": "c9e20eecbca568ece337e18d70e04fbcca4d0aff96dcf739bf0e3b49ebce1f73",
+    "assets/js/search-jobs-3.js": "99122b671609b25dd2599ce23ae57650c47f8e953453a850e79c19581e36b453",
     "careers.html": "fb54fe190835abe41f16a9509348874171411877dd09880c2e8ed5af1e37dcc0",
     "index.html": "357a3e00ea6dab8c1fa615ff1ec0c8de289e2884bee41cf3674c9960f93b2a87",
     "leadership.html": "52a650eee574528d148c7b36c627c72949299efd97f5fcba32fb0971c6e30667",
