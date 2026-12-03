@@ -4,7 +4,7 @@ Use --inline for offline rendering. --public also checks published source hashes
 """
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, parse_qs
-import argparse, base64, hashlib, json, mimetypes, shutil, urllib.request
+import argparse, base64, datetime, hashlib, json, mimetypes, shutil, urllib.request
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright, expect
 
@@ -12,10 +12,10 @@ ROOT=Path(__file__).resolve().parents[1]
 WIDTHS=[320,360,375,390,540,768,820,1024,1040,1041,1100,1200,1280,1440,1920,2560,3440]
 PHOTO='assets/images/embedded/e70494b94f9f610e514f.webp'
 CONTRAST=(ROOT/'scripts/nursing_contrast_audit.js').read_text()
-FILES=['search-jobs.html','assets/css/search-jobs.css','assets/css/jobs-responsive.css','assets/js/search-jobs-3.js',PHOTO]
+FILES=['new-search-jobs.html','assets/css/search-jobs.css','assets/css/jobs-responsive.css','assets/js/search-jobs-3.js',PHOTO]
 
 def inline_html():
-    s=BeautifulSoup((ROOT/'search-jobs.html').read_text(),'html.parser')
+    s=BeautifulSoup((ROOT/'new-search-jobs.html').read_text(),'html.parser')
     for link in s.select('link[rel="stylesheet"]'):
         t=s.new_tag('style');t.string=(ROOT/link['href'].split('?')[0]).read_text();link.replace_with(t)
     for img in s.select('img[src]'):
@@ -35,12 +35,12 @@ TEST_JOBS={'jobs':[
  {'id':'t000000008','title':'Registered Nurse - ICU','profession':'Registered Nurse','specialty':'ICU','division':'Nursing & Allied','city':'Spokane','state':'WA','employment_type':'Travel','start_date':'2027-01-19'}]}
 
 def mock_jobs(page):
-    page.route('**/medlivo-site-jobs/jobs.json',lambda r:r.fulfill(content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps(TEST_JOBS)))
+    page.route('**/medlivo-site-jobs/jobs.json',lambda r:r.fulfill(content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps({**TEST_JOBS,'generated_at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})))
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--base-url',default='http://127.0.0.1:8765/');ap.add_argument('--output-dir',required=True);ap.add_argument('--inline',action='store_true');ap.add_argument('--public',action='store_true');a=ap.parse_args()
     if a.inline and a.public:ap.error('Inline and public modes are mutually exclusive')
-    out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True);url=urljoin(a.base_url,'search-jobs.html');results=[];failures=[]
+    out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True);url=urljoin(a.base_url,'new-search-jobs.html');results=[];failures=[]
     if a.public:
         hashes=[]
         for name in FILES:
