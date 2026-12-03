@@ -12,10 +12,10 @@ ROOT=Path(__file__).resolve().parents[1]
 WIDTHS=[320,360,375,390,540,768,820,1024,1040,1041,1100,1200,1280,1440,1920,2560,3440]
 PHOTO='assets/images/embedded/e70494b94f9f610e514f.webp'
 CONTRAST=(ROOT/'scripts/nursing_contrast_audit.js').read_text()
-FILES=['new-search-jobs.html','assets/css/search-jobs.css','assets/css/jobs-responsive.css','assets/js/search-jobs-3.js',PHOTO]
+FILES=['search-jobs.html','assets/css/search-jobs.css','assets/css/jobs-responsive.css','assets/js/search-jobs-3.js',PHOTO]
 
 def inline_html():
-    s=BeautifulSoup((ROOT/'new-search-jobs.html').read_text(),'html.parser')
+    s=BeautifulSoup((ROOT/'search-jobs.html').read_text(),'html.parser')
     for link in s.select('link[rel="stylesheet"]'):
         t=s.new_tag('style');t.string=(ROOT/link['href'].split('?')[0]).read_text();link.replace_with(t)
     for img in s.select('img[src]'):
@@ -40,7 +40,7 @@ def mock_jobs(page):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--base-url',default='http://127.0.0.1:8765/');ap.add_argument('--output-dir',required=True);ap.add_argument('--inline',action='store_true');ap.add_argument('--public',action='store_true');a=ap.parse_args()
     if a.inline and a.public:ap.error('Inline and public modes are mutually exclusive')
-    out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True);url=urljoin(a.base_url,'new-search-jobs.html');results=[];failures=[]
+    out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True);url=urljoin(a.base_url,'search-jobs.html');results=[];failures=[]
     if a.public:
         hashes=[]
         for name in FILES:
@@ -94,7 +94,7 @@ def main():
                 page.locator('.division-nursing').click();expect(page.locator('#searchDivision')).to_have_value('Nursing & Allied');assert 'Registered Nurse' in page.locator('#searchProfession').inner_text()
                 page.locator('#divisionContext summary').click();expect(page.locator('#specialtyShortcuts')).to_be_visible();page.get_by_role('button',name='ICU',exact=True).click();expect(page.locator('#searchSpecialty')).to_have_value('ICU')
                 page.locator('#clearFilters').click();page.locator('#divisionContext summary').click()
-                # No mail client, telephone call, application or lead form is submitted.
+                # No mail client or telephone call is started. The interest form is tested against a mocked endpoint only.
                 for link in page.locator('.jobs-email-options a,.jobs-bottom-actions a').all():assert link.get_attribute('href').startswith(('mailto:','tel:'))
                 page.evaluate('window.scrollTo(0,0)')
                 if width==390:page.locator('button.menu').click()
@@ -104,6 +104,16 @@ def main():
                     page.locator(selector).first.hover();page.locator(selector).first.focus();page.wait_for_timeout(170)
                     state=page.evaluate(CONTRAST)
                     if state['failures'] or state['unknown']:failures.append({'width':width,'check':'interaction_contrast','selector':selector,'failures':state['failures'],'unknown':state['unknown']})
+                lead=[];cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST,OPTIONS'}
+                def lead_route(r):
+                    if r.request.method=='OPTIONS':r.fulfill(status=204,headers=cors);return
+                    lead.append(json.loads(r.request.post_data));r.fulfill(status=200,content_type='application/json',headers=cors,body='{"ok":true}')
+                page.route('**/api/leads/clinician',lead_route)
+                page.goto(url,wait_until='networkidle');page.locator('.job-apply').first.click();expect(page.locator('#interestForm')).to_be_visible()
+                page.locator('#interestForm .interest-submit').click();expect(page.locator('#interestError')).to_be_visible();assert not lead,'Form sent without required fields'
+                page.fill('#interestForm [name=name]','ZZ Test Person');page.fill('#interestForm [name=email]','zz.test@example.com');page.locator('#interestForm .interest-submit').click()
+                expect(page.locator('#interestDone')).to_be_visible();assert len(lead)==1 and lead[0]['email']=='zz.test@example.com' and lead[0]['jobRef'] and lead[0]['jobTitle'] and lead[0]['source']=='Website job search',lead
+                page.keyboard.press('Escape');expect(page.locator('.interest-overlay')).to_be_hidden();page.unroute('**/api/leads/clinician')
                 row['frontend_filter_tests']='passed: divisions, NP/PA vs Physician, CRNA empty state, full state names, state selection, sort, shortcuts, reset'
                 if not offline:
                     for query,div,prof in [('?division=Locum%20Tenens&profession=Physician','Locum Tenens','Physician'),('?division=Locum%20Tenens&profession=Nurse%20Practitioner%20%2F%20Physician%20Assistant','Locum Tenens','Nurse Practitioner / Physician Assistant'),('?division=Locum%20Tenens&profession=CRNA','Locum Tenens','CRNA'),('?profession=Rehabilitation','Rehabilitation',''),('?division=Rehabilitation&profession=Physical%20Therapist','Rehabilitation','Physical Therapist'),('?division=INVALID','','')]:

@@ -38,7 +38,7 @@ The header and footer are written once, in `scripts/partials/header.html` and `f
 | Piece | Where | Notes |
 |---|---|---|
 | Static site | GitHub Pages, `main` / root | Preview address `https://pks-alt.github.io/Medlivo-Website-Final/` |
-| Chat and lead service | Cloud Run service `medlivo-ai-agent`, project `noble-network-433321-a2`, region `us-west1` | Rebuilds from this repository's `Dockerfile` when `main` changes |
+| Chat and lead service | Cloud Run service `medlivo-ai-agent`, project `noble-network-433321-a2`, region `us-west1` | Deploy from this repository's `Dockerfile`; redeploy it whenever `app.py` changes |
 | Public jobs file | `https://storage.googleapis.com/medlivo-site-jobs/jobs.json` | Written hourly by Recruit AI; see section 5 |
 | Lead record | A Google Sheet, tabs "Client Leads" and "Clinician Leads" | Sheet ID is in `app.py`; the service writes with its own Google identity |
 
@@ -58,16 +58,13 @@ Protections already in `app.py`: an allow-list of browser origins (`ALLOWED_ORIG
 1. **Jobs, one way.** Recruit AI imports jobs from JobDiva (read only), filters them, and every hour publishes `jobs.json` with a fixed list of safe fields (title, profession, specialty, division, city, state, employment type, care setting, start date, contract weeks, shift, hours per week). Job ids are scrambled one way so they cannot be traced back. The website only reads this file. The file carries `generated_at`; `assets/js/search-jobs-3.js` hides the list and shows a notice if the file is missing or older than 6 hours.
 2. **Leads, server to server.** After a lead is saved to the Sheet, `app.py` also sends it to Recruit AI (`POST /internal/website-leads`) in the background, signed with the service's Google identity plus a shared token. A failure never affects the visitor or the Sheet and logs only the lead reference. Recruiters see these leads on the Website Leads screen in Recruit AI. The Sheet stays the record until that screen is in daily use.
 
-## 6. Career pages: current decision (important)
+## 6. Career pages (decision: website and Recruit AI go live the same day)
 
-The existing medlivo.com job search reads JobDiva directly and its Quick Apply puts applicants into JobDiva, where recruiters work them. The new site cannot yet do that, and JobDiva is read only from our side by decision. So for now:
+The job search page `search-jobs.html` is the real, new page again. It reads the public jobs file (section 5) and shows a notice instead of a stale list. On each job, **I'm interested** opens a small form (name, email, optional phone and start date). It posts to `/api/leads/clinician` with the job title and job reference, so the lead lands in the "Clinician Leads" Sheet tab and on the Website Leads screen in Recruit AI, where the matching recruiter team picks it up. No resume upload and no patient information is collected on the site; the recruiter collects the resume.
 
-- `search-jobs.html` is a forwarding page to the existing job search (query string kept). All Search Jobs and Careers links across the site point at it.
-- The new job search page is kept, hidden (noindex, not linked), as `new-search-jobs.html`, ready for when applications can reach JobDiva.
-- To change the target, for example to `jobs.medlivo.com` after the old site moves: `python scripts/set_jobs_url.py https://jobs.medlivo.com/search-jobs`.
-- Old addresses (`/allied-nursing`, `/rehab`, `/locums-tenens`, `/career`, `/about-us`, `/blog`) are forwarding stubs to the new pages.
-
-Open item: find out how the existing site sends Quick Apply into JobDiva (API, connector or form). That decides how the new career pages can take applications. Do not write to JobDiva without the owner's explicit approval.
+- `careers.html` and `career.html` forward to `search-jobs.html`. Old addresses (`/allied-nursing`, `/rehab`, `/locums-tenens`, `/about-us`, `/blog`) forward to the new pages.
+- Recruit AI cannot write to JobDiva (read only, by decision), so applicants no longer enter JobDiva automatically as they did through the old Quick Apply. Recruiters work them from the Website Leads screen and enter them in JobDiva themselves, until a JobDiva write path is approved.
+- Applying from the old site stops working when the old site is switched off. Keep the old site reachable for one to two weeks after cutover.
 
 ## 7. Going live (for whoever hosts it)
 
@@ -76,15 +73,15 @@ The domain's DNS is managed at Hostinger. Nothing has been changed there. The `C
 Suggested plan, with the unknowns flagged:
 
 1. **Before touching DNS**, save a screenshot or export of every current DNS record. This is the rollback copy.
-2. **Old job search.** Keep the existing job search and Apply flow working. Proposed: make the existing site reachable at `jobs.medlivo.com`, test Quick Apply there (its JobDiva connection or reCAPTCHA may be tied to the current address), then run `set_jobs_url.py` with that address. Unknown: how the old site is hosted and whether it can answer on another address.
+2. **Old site.** Leave it untouched until the new site and Recruit AI have worked for one to two weeks, so the rollback stays one DNS change. After that, retire it. Existing Job Alert subscribers and the old career-page search rankings are not moved automatically; decide whether to keep a redirect plan for the old career URLs.
 3. **New site.** Add a `CNAME` file containing `www.medlivo.com`, set the custom domain in GitHub Settings, Pages, and enforce HTTPS once the certificate is issued. DNS: `www` as a CNAME to `pks-alt.github.io`; the bare domain with the four GitHub Pages A records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153). The bare domain then redirects to `www`.
 4. **Do not touch** MX, SPF, DKIM, DMARC or any other email record.
-5. **After the switch**: open every page; submit one clearly fake lead (for example "TEST Company, test@example.com") and delete the row afterwards; ask the chat for a job; click Search Jobs and run a real Quick Apply test on the old job search; check the Search Console and sitemap.
+5. **After the switch**: open every page; submit one clearly fake lead (for example "TEST Company, test@example.com") and delete the row afterwards; ask the chat for a job; click Search Jobs and run a real Quick Apply test on the old job search; click I'm interested on one job with a clearly fake lead and confirm it appears on the Website Leads screen in Recruit AI; check the Search Console and sitemap.
 6. **Rollback**: restore the saved DNS records. The old site is untouched until you cancel it; keep it for at least one to two weeks. A merged change in this repository can be undone with GitHub's Revert button.
 
 ## 8. Known gaps and next steps
 
-- Applications into JobDiva from the new career pages (section 6).
+- Applications into JobDiva from the new career pages (section 6): today recruiters enter them from the Website Leads screen. Resume upload and Job Alerts from the old site are not rebuilt yet.
 - An automatic alert when the hourly jobs publish fails (Recruit AI side). The stale-list guard already protects visitors.
 - Heading order is now clean on every page (checked by `audit_pages.py`).
 - CSS consolidation (optional, after launch): header, footer and brand colors are now shared. What remains is that each page has its own large stylesheet (about 700 KB in total) with many repeated rules and about 380 `!important` overrides. Automatic de-duplication was tried and is not safe: the rules look identical but depend on the order they appear in each file, and moving them changed the look of the header buttons. The safe way is to rewrite one page group at a time and compare with the audit screenshots. It does not affect how the site looks or works today.
