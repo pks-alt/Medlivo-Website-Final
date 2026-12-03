@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .map-row{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;padding:28px 34px;border-bottom:1px solid rgba(255,255,255,.13)}
 .map-row:last-child{border-bottom:0}
 .map-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);font-size:9px;font-weight:900;color:#8cf27d}
-.map-row h3{font-size:19px;letter-spacing:-.02em}
+.map-row :is(h2,h3){font-size:19px;letter-spacing:-.02em}
 .map-row p{font-size:12px;line-height:1.5;color:#b8c5dc;margin-top:5px}
 .map-row b{font-size:11px;color:#fff;opacity:.72}
 

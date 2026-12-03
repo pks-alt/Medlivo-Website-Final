@@ -1,5 +1,5 @@
 {
-  "build_id": "2026-12-03-shared-header-footer",
+  "build_id": "2026-12-03-specialties-headings",
   "repository": "pks-alt/Medlivo-Website-Final",
   "source_policy": "One root version per page, all assets local. No runtime or ongoing build dependency on the old repository.",
   "initial_import_commit": "ec962a7bb7850cd6bfe7805664ca15a4261b508e",
@@ -84,7 +84,7 @@
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/specialties.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "67e365ce2ba1e7c14403c572136efa49d1bb03fbda1201bb38669efc7921ddbf"
+      "sha256": "ca0d0842cb57b38952100a2aec02b0cbd92459e88576ca0156e2411695fa7860"
     }
   },
   "files": {
@@ -110,8 +110,8 @@
     "assets/css/request-staff.css": "db77e279941f3d94ed3c66676fe1537bcea53a78a4e72f4ad53fe1f205c6b0e5",
     "assets/css/search-jobs.css": "7d20bc1596b3cbf4368c2b114c24dca86514c13e3894d891e93725abb0410a02",
     "assets/css/solutions-responsive.css": "1f5d121752f1dc8654354e36606c03698532cef8d9bf12f8126cd961d5948921",
-    "assets/css/specialties-responsive.css": "c8c7534c1cec199708314450437530c5d412cde6e35d80800459fe0b6fd3e392",
-    "assets/css/specialties.css": "c44f0d5d14b00d17d4cd670cf99f296fe91837b95b386b608dafed451bf794bf",
+    "assets/css/specialties-responsive.css": "f1499f6d21b206822b25a48d1b4072219a2f920ebf03806dd5b22ac556862dc2",
+    "assets/css/specialties.css": "4e6eae880e187e35030111c32eef76717137b1abe4186423cb8cb82cec4b18b6",
     "assets/css/tokens.css": "6f542d6511437c1621000587b8883d8ca24c88885572e76d14b3021908e94d88",
     "assets/css/workforce-solutions.css": "bc14c24c0b1efb724dd9aa5ed49e867078f024ba2fe7b429ed9f56c72fb055f5",
     "assets/images/embedded/33c339dc14f5797409bd.webp": "33c339dc14f5797409bda40584735429f17d3dfb52dcacb547cc13905dcee2c2",
@@ -133,7 +133,7 @@
     "rehabilitation.html": "557eab3243f9452983f80ca154daaa795dca2ee918fb44c18790fe82cf88e81e",
     "request-staff.html": "879c254f96c134d54b2c1bc02148c669ed61c4271ed6a9a94bcfc1da3a45e35b",
     "search-jobs.html": "25a15d043d8fdad22fd13a6840fb6724bda3850b4fa91488b85f567c6488efd0",
-    "specialties.html": "67e365ce2ba1e7c14403c572136efa49d1bb03fbda1201bb38669efc7921ddbf",
+    "specialties.html": "ca0d0842cb57b38952100a2aec02b0cbd92459e88576ca0156e2411695fa7860",
     "workforce-solutions.html": "8693ee55282b99944a92c66785e2f98f05e14fa035587598aee6c2cfd67cbf44"
   }
 }
