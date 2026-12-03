@@ -29,6 +29,7 @@ jobs:
       - name: Verify the independent root build
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/medlivo-http.log 2>&1 &
+          python scripts/build_shared.py --check
           python scripts/verify_site.py --base-url http://127.0.0.1:8765/ --output-dir verification/local
           python scripts/verify_home_layout.py --base-url http://127.0.0.1:8765/ --output-dir verification/home-local
           python scripts/verify_solutions_layout.py --base-url http://127.0.0.1:8765/ --output-dir verification/solutions-local

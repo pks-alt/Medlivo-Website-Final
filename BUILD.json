@@ -1,5 +1,5 @@
 {
-  "build_id": "2026-12-03-design-tokens",
+  "build_id": "2026-12-03-shared-header-footer",
   "repository": "pks-alt/Medlivo-Website-Final",
   "source_policy": "One root version per page, all assets local. No runtime or ongoing build dependency on the old repository.",
   "initial_import_commit": "ec962a7bb7850cd6bfe7805664ca15a4261b508e",
@@ -14,42 +14,42 @@
       "original_revision": "874b820c1b81d9233bb02ddda9a331734646aaf8",
       "original_path": "index.html",
       "selection": "19:58 PDT homepage V2, confirmed by FINAL_HOME_BUILD.md at 20:06",
-      "sha256": "3f7fa2c5d5e8a87785e33be89679c34c69a8bd1a0a36173a158abcb168b00330"
+      "sha256": "177ac5c89daf0697710f30cc2fb95dff76c4dc65fda517494ead7c625d78678b"
     },
     "workforce-solutions.html": {
       "source_page_sha256": "5222fc2717bf3a614923b9bf4be872a73fa75cd65d5c73b38ebbf18ec989507d",
       "original_revision": "62134bf75c62a5b5b53c2c36ac6f13fc8be1b4dc",
       "original_path": "workforce-solutions-preview/index.html",
       "selection": "20:30 PDT polished Solutions, without repeated enterprise-program section",
-      "sha256": "b8d645e625b496dda6cf649ddde67a58b41f70be924bea636b94f04ea9a1d302"
+      "sha256": "8693ee55282b99944a92c66785e2f98f05e14fa035587598aee6c2cfd67cbf44"
     },
     "nursing-allied.html": {
       "source_page_sha256": "df60d64b1c550001b5c116bf45ff395894c15f21b68a58c8db379187475cd8cf",
       "original_revision": "794f81e033b74151d0c169185121bbcd500e8bb5",
       "original_path": "nursing-allied-preview/index.html",
       "selection": "Approved Nursing and Allied page with openings and final spacing pass",
-      "sha256": "f8c470b809bbd3b9c382ce928fe832c5f1b39cdffe93958ef9f46a237ba81785"
+      "sha256": "e8a965d23633095a49f5fe61739faab40c745f4a10cee624841ab716d4c47656"
     },
     "rehabilitation.html": {
       "source_page_sha256": "882a045fa8eecbff20ee1b6e928d76eda0c1f466efca45d51023be1d3d6753c8",
       "original_revision": "038bc2a20b8dec869574edf12ca0fd7a9446f680",
       "original_path": "rehabilitation-preview.html",
       "selection": "Four editorial care-setting rows, combined post-acute and home-based care, openings",
-      "sha256": "f2f7fc94c13c71c7adf91c86ba76b0a813746d233f12be9117c08f970bcd3b96"
+      "sha256": "557eab3243f9452983f80ca154daaa795dca2ee918fb44c18790fe82cf88e81e"
     },
     "request-staff.html": {
       "source_page_sha256": "618ae06b9868c06cecd30aeff4dee18b1dd3cbad480bb2b9add763f88de381b9",
       "original_revision": "780d3fc3bd125e5d1aae1960ed23f340e8c80b39",
       "original_path": "request-staff.html",
       "selection": "20:50 PDT dedicated request page aligned with final Medlivo design",
-      "sha256": "4d81f14c23193f84655a84f3aa526521a63e45dbd831aed87f9f9ba69f68ac1f"
+      "sha256": "879c254f96c134d54b2c1bc02148c669ed61c4271ed6a9a94bcfc1da3a45e35b"
     },
     "locum-tenens.html": {
       "source_page_sha256": "b47e98d312a7bde40c8790258e810a4dd8bf30440d31bd651125e1cd6cc55663",
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/locum-tenens.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "f62c469868afeed41366bb0946ab37a7ba0b82f843ec66a113d5546286c2c743"
+      "sha256": "66a519c396909a0fafe7b5819bd93b12b09bce671e365148ac287169e675e72e"
     },
     "search-jobs.html": {
       "source_page_sha256": "0797657fdf89de78133cf49cd433619814108cad90655c89799300a28e62e40e",
@@ -63,7 +63,7 @@
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/about.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "c0da72e3d4f1db0d5600d9d1b9294bb498e6be88b62bac6a0b1a48f5411ed221"
+      "sha256": "ff234bc3e57e6b3c0ad8e7a07cbd7e6cc91bd8d862e1bd8f031e088b7ce96d34"
     },
     "leadership.html": {
       "source_page_sha256": "e9957bc55d8847d658fce0eb882e3f6cfd8631d53ab7bf3eca34df8a3f24d9a3",
@@ -84,11 +84,11 @@
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/specialties.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "4c564387876a71f25280b54e93a49f6ad1a3f4d379d403fd9bb4881c77185454"
+      "sha256": "67e365ce2ba1e7c14403c572136efa49d1bb03fbda1201bb38669efc7921ddbf"
     }
   },
   "files": {
-    "about.html": "c0da72e3d4f1db0d5600d9d1b9294bb498e6be88b62bac6a0b1a48f5411ed221",
+    "about.html": "ff234bc3e57e6b3c0ad8e7a07cbd7e6cc91bd8d862e1bd8f031e088b7ce96d34",
     "assets/brand/apple-touch-icon.png": "2212fd7cefff0e5cceb1333392e6ac39878ecfa418aba08899028d42b4056a91",
     "assets/brand/favicon-32.png": "fe841165a7f687afc0d6ec27854cf2ef9878ea8da26573e922a24b15e39013a4",
     "assets/brand/medlivo-logo-transparent.png": "d4fa7637761277289f32829b7c58c300bfb128ffd0b75e89ecc7a4a052bc6717",
@@ -126,14 +126,14 @@
     "assets/js/request-staff-1.js": "ff8b208b7d9076fda916c6d1ea483b416c61abac11044cd3d613de1eb35c7b9d",
     "assets/js/search-jobs-3.js": "99122b671609b25dd2599ce23ae57650c47f8e953453a850e79c19581e36b453",
     "careers.html": "fb54fe190835abe41f16a9509348874171411877dd09880c2e8ed5af1e37dcc0",
-    "index.html": "3f7fa2c5d5e8a87785e33be89679c34c69a8bd1a0a36173a158abcb168b00330",
+    "index.html": "177ac5c89daf0697710f30cc2fb95dff76c4dc65fda517494ead7c625d78678b",
     "leadership.html": "52a650eee574528d148c7b36c627c72949299efd97f5fcba32fb0971c6e30667",
-    "locum-tenens.html": "f62c469868afeed41366bb0946ab37a7ba0b82f843ec66a113d5546286c2c743",
-    "nursing-allied.html": "f8c470b809bbd3b9c382ce928fe832c5f1b39cdffe93958ef9f46a237ba81785",
-    "rehabilitation.html": "f2f7fc94c13c71c7adf91c86ba76b0a813746d233f12be9117c08f970bcd3b96",
-    "request-staff.html": "4d81f14c23193f84655a84f3aa526521a63e45dbd831aed87f9f9ba69f68ac1f",
+    "locum-tenens.html": "66a519c396909a0fafe7b5819bd93b12b09bce671e365148ac287169e675e72e",
+    "nursing-allied.html": "e8a965d23633095a49f5fe61739faab40c745f4a10cee624841ab716d4c47656",
+    "rehabilitation.html": "557eab3243f9452983f80ca154daaa795dca2ee918fb44c18790fe82cf88e81e",
+    "request-staff.html": "879c254f96c134d54b2c1bc02148c669ed61c4271ed6a9a94bcfc1da3a45e35b",
     "search-jobs.html": "25a15d043d8fdad22fd13a6840fb6724bda3850b4fa91488b85f567c6488efd0",
-    "specialties.html": "4c564387876a71f25280b54e93a49f6ad1a3f4d379d403fd9bb4881c77185454",
-    "workforce-solutions.html": "b8d645e625b496dda6cf649ddde67a58b41f70be924bea636b94f04ea9a1d302"
+    "specialties.html": "67e365ce2ba1e7c14403c572136efa49d1bb03fbda1201bb38669efc7921ddbf",
+    "workforce-solutions.html": "8693ee55282b99944a92c66785e2f98f05e14fa035587598aee6c2cfd67cbf44"
   }
 }
