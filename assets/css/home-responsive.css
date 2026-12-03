@@ -63,7 +63,7 @@ main>section{scroll-margin-top:100px}
 .heritage-v2-proof strong{font-size:clamp(23px,1.65vw,31px)}
 .heritage-v2-proof span{font-size:14px;line-height:1.5}
 .footer-brand-minimal>p,.footer-col-minimal a{font-size:14px}
-.footer-col-minimal h4{font-size:11px}
+.footer-col-minimal :is(h2,h4){font-size:11px}
 @media(min-width:1200px){
  .nav{height:86px}
  .links,.nav-drop-trigger{font-size:15px}

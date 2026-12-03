@@ -119,7 +119,7 @@
 .jobs-refined header{background:#fff}
 .jobs-refined .footer-main-minimal{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(40px,5vw,88px);padding:48px 0 40px}
 .jobs-refined .footer-brand-minimal>p,.jobs-refined .footer-col-minimal a{font-size:15px;line-height:1.65;color:#32475b}
-.jobs-refined .footer-col-minimal h4{font-size:12px}
+.jobs-refined .footer-col-minimal :is(h2,h4){font-size:12px}
 .jobs-refined .footer-contact-minimal a,.jobs-refined .footer-contact-minimal span,.jobs-refined .footer-bottom-row,.jobs-refined .footer-bottom-row a{color:#32475b;font-size:13px}
 .jobs-refined .nav-drop-desc{color:#40536a}
 @media(min-width:1200px){.jobs-refined .nav{height:86px;gap:24px}.jobs-refined .links,.jobs-refined .nav-drop-trigger{font-size:15px}.jobs-refined .links{gap:22px}.jobs-refined .actions .btn{font-size:15px;min-height:50px}}
