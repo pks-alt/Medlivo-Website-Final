@@ -1,0 +1,6 @@
+:root{
+  /* Medlivo brand colors: the single source for the shared palette.
+     Change a color here and every page that uses it changes. */
+  --navy:#18358f;--deep:#0b225f;--blue:#2f67d8;--green:#29d80f;--aqua:#5fdfe5;
+  --ink:#0c1a3b;--text:#5b6880;--pale:#f7f9fc;--line:#e3e9f2;--white:#fff;
+}

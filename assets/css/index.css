@@ -1,7 +1,5 @@
 
 :root{
-  --navy:#18358f;--deep:#0b225f;--blue:#2f67d8;--green:#29d80f;--aqua:#5fdfe5;
-  --ink:#0c1a3b;--text:#5b6880;--pale:#f7f9fc;--line:#e3e9f2;--white:#fff;
   --wrap:min(1220px,calc(100vw - 48px));--shadow:0 30px 75px rgba(9,25,79,.16)
 }
 *{box-sizing:border-box}
