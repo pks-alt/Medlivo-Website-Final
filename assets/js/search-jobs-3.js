@@ -363,8 +363,8 @@
           </div>
         </div>
         <div class="job-card-side">
-          <a class="job-apply" href="${job.applyUrl||"https://www.medlivo.com/search-jobs"}" data-ats-apply-id="${job.id}" aria-label="Email a Medlivo recruiter about ${job.title}">Talk to a recruiter</a>
-          <span class="job-ats-note">Confirm availability with Medlivo</span>
+          <a class="job-apply" href="${job.applyUrl||"https://www.medlivo.com/search-jobs"}" data-ats-apply-id="${job.id}" aria-haspopup="dialog" aria-label="I'm interested in ${job.title}">I'm interested</a>
+          <span class="job-ats-note">A recruiter will contact you</span>
         </div>
       </article>`).join("");
 
@@ -511,6 +511,79 @@
     const made=Date.parse(data&&data.generated_at);
     if(!Number.isFinite(made)||Date.now()-made>MAX_JOB_AGE_MS){showJobsNotice();return;}
     (Array.isArray(data.jobs)?data.jobs:[]).forEach(j=>jobs.push(mapPublicJob(j)));
+    window.__medlivoJobs=Object.fromEntries(jobs.map(j=>[j.id,j]));
     render();
   }).catch(showJobsNotice);
+})();
+
+
+/* "I'm interested" form: sends the visitor's contact details and the job they chose to Medlivo recruiting. */
+(function(){
+  const API_BASE='https://medlivo-ai-agent-397967014447.us-west1.run.app';
+  const list=document.getElementById("jobList");
+  if(!list)return;
+  const jobsById=()=>window.__medlivoJobs||{};
+  let dialog,lastFocus;
+  function build(){
+    dialog=document.createElement("div");
+    dialog.className="interest-overlay";dialog.hidden=true;
+    dialog.innerHTML=`<div class="interest-dialog" role="dialog" aria-modal="true" aria-labelledby="interestTitle">
+      <button class="interest-close" type="button" aria-label="Close">&times;</button>
+      <h2 id="interestTitle">I'm interested</h2>
+      <p class="interest-job" id="interestJob"></p>
+      <form id="interestForm" novalidate>
+        <label>Full name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+        <label>When could you start? <span>(optional)</span><input name="availability" maxlength="80"></label>
+        <input class="interest-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="interest-note">A Medlivo recruiter will contact you to confirm the role and collect your resume. Please do not send patient information.</p>
+        <p class="interest-error" id="interestError" role="alert" hidden></p>
+        <button class="interest-submit" type="submit">Send to a recruiter</button>
+      </form>
+      <div class="interest-done" id="interestDone" hidden>
+        <h3>Thank you. We have your details.</h3>
+        <p>A Medlivo recruiter will be in touch soon. You can keep searching for other roles.</p>
+        <button class="interest-submit" type="button" data-close>Back to jobs</button>
+      </div></div>`;
+    document.body.appendChild(dialog);
+    dialog.addEventListener("click",e=>{if(e.target===dialog||e.target.closest(".interest-close,[data-close]"))close();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dialog.hidden)close();});
+    dialog.querySelector("#interestForm").addEventListener("submit",submit);
+  }
+  function open(job){
+    if(!dialog)build();
+    dialog.__job=job;
+    dialog.querySelector("#interestJob").textContent=job.title+(job.city?" · "+job.city+", "+job.state:"");
+    dialog.querySelector("#interestForm").hidden=false;dialog.querySelector("#interestDone").hidden=true;
+    dialog.querySelector("#interestError").hidden=true;
+    dialog.hidden=false;document.body.style.overflow="hidden";
+    lastFocus=document.activeElement;dialog.querySelector("input[name=name]").focus();
+  }
+  function close(){dialog.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
+  async function submit(e){
+    e.preventDefault();
+    const f=e.target,err=dialog.querySelector("#interestError"),btn=f.querySelector(".interest-submit");
+    const v=n=>f.elements[n].value.trim(),job=dialog.__job;
+    err.hidden=true;
+    if(v("website"))return;
+    if(!v("name")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){err.textContent="Please enter your name and a valid email.";err.hidden=false;return;}
+    btn.disabled=true;btn.textContent="Sending...";
+    try{
+      const r=await fetch(API_BASE+"/api/leads/clinician",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        name:v("name"),email:v("email"),phone:v("phone"),availability:v("availability"),
+        profession:job.profession||job.title,specialty:job.specialty||"",division:job.category||"",
+        preferredLocations:[job.city,job.state].filter(Boolean).join(", "),
+        jobRef:String(job.id||""),jobTitle:job.title||"",source:"Website job search"})});
+      if(!r.ok)throw new Error("status "+r.status);
+      f.hidden=true;dialog.querySelector("#interestDone").hidden=false;f.reset();
+    }catch(x){err.textContent="Sorry, that did not go through. Please try again, or email hello@medlivo.com.";err.hidden=false;}
+    btn.disabled=false;btn.textContent="Send to a recruiter";
+  }
+  list.addEventListener("click",e=>{
+    const a=e.target.closest(".job-apply");if(!a)return;
+    const job=jobsById()[a.getAttribute("data-ats-apply-id")];
+    if(!job)return;           // no job data: the email link still works
+    e.preventDefault();open(job);
+  });
 })();

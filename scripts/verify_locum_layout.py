@@ -116,7 +116,7 @@ def main():
                     page.locator('.client-card a.btn').click();page.wait_for_url('**/request-staff.html?division=Locum%20Tenens');assert page.locator('#staffingRequestForm').count()==1
                     assert page.locator('#division').input_value()=='Locum Tenens';row['request_division_prefill']='passed; form not submitted'
                     for i,target in enumerate(row['opportunity_links']):
-                        page.goto(url,wait_until='networkidle');assert urljoin(args.base_url,page.locator('.ld-opportunity-card a').nth(i).get_attribute('href'))==urljoin(args.base_url,target);page.goto(urljoin(args.base_url,target.replace('search-jobs.html','new-search-jobs.html')),wait_until='networkidle')
+                        page.goto(url,wait_until='networkidle');assert urljoin(args.base_url,page.locator('.ld-opportunity-card a').nth(i).get_attribute('href'))==urljoin(args.base_url,target);page.goto(urljoin(args.base_url,target.replace('search-jobs.html','search-jobs.html')),wait_until='networkidle')
                         expect(page.locator('#searchDivision')).to_have_value('Locum Tenens')
                         expect(page.locator('#searchProfession')).to_have_value(PROFESSIONS[i])
                         cards=page.locator('.job-card').all_text_contents()
@@ -126,7 +126,7 @@ def main():
                     row['opportunity_routes']='passed with selected provider filters; existing frontend dataset, not verified live inventory'
                     page.goto(urljoin(args.base_url,'request-staff.html'),wait_until='networkidle');assert page.locator('#division').input_value()==''
                     page.goto(urljoin(args.base_url,'request-staff.html?division=INVALID'),wait_until='networkidle');assert page.locator('#division').input_value()==''
-                    page.goto(urljoin(args.base_url,'new-search-jobs.html?division=Rehabilitation&profession=Physical%20Therapist'),wait_until='networkidle');assert page.locator('#searchDivision').input_value()=='Rehabilitation';assert page.locator('#searchProfession').input_value()=='Physical Therapist'
+                    page.goto(urljoin(args.base_url,'search-jobs.html?division=Rehabilitation&profession=Physical%20Therapist'),wait_until='networkidle');assert page.locator('#searchDivision').input_value()=='Rehabilitation';assert page.locator('#searchProfession').input_value()=='Physical Therapist'
                     row['unrelated_routes']='unscoped request, invalid division and existing Rehab search preserved'
             results.append(row);page.close()
         browser.close()

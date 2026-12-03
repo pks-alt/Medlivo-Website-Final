@@ -244,6 +244,11 @@ def save_clinician_lead(d):
     now = _now_iso()
     assigned_recruiter = _clean(d.get("assignedRecruiter")) or _clinician_team(d.get("division"))
     summary = _clinician_summary(d)
+    # A visitor who asked about one job on the website job search: keep the job with the lead.
+    job_ref, job_title = _clean(d.get("jobRef"), 40), _clean(d.get("jobTitle"), 120)
+    if job_ref or job_title:
+        summary = (summary + " | " if summary else "") + "Asked about: " + (job_title or "job") + (f" ({job_ref})" if job_ref else "")
+        d = {**d, "source": f"Website job search: {job_title or 'job'}" + (f" ({job_ref})" if job_ref else "")}
 
     row = [
         lead_id,
@@ -271,7 +276,7 @@ def save_clinician_lead(d):
         "details": {"profession": _clean(d.get("profession")), "specialty": _clean(d.get("specialty")),
                     "preferredLocations": _clean(d.get("preferredLocations")), "travelLocal": _clean(d.get("travelLocal")),
                     "availability": _clean(d.get("availability")), "resumeLink": _clean(d.get("resumeLink"), 1000),
-                    "assignedRecruiter": assigned_recruiter},
+                    "jobRef": job_ref, "jobTitle": job_title, "assignedRecruiter": assigned_recruiter},
     })
     return {"ok": True, "leadId": lead_id, "assignedRecruiter": assigned_recruiter, "summary": summary}, 200
 

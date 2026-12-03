@@ -1,5 +1,5 @@
 {
-  "build_id": "2026-12-03-specialties-headings",
+  "build_id": "2026-12-03-restore-career-page",
   "repository": "pks-alt/Medlivo-Website-Final",
   "source_policy": "One root version per page, all assets local. No runtime or ongoing build dependency on the old repository.",
   "initial_import_commit": "ec962a7bb7850cd6bfe7805664ca15a4261b508e",
@@ -56,7 +56,7 @@
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/search-jobs.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "25a15d043d8fdad22fd13a6840fb6724bda3850b4fa91488b85f567c6488efd0"
+      "sha256": "dca9ff6595a9fcb4fe441484ef3623b4e3c74cbed10c85aa957b52650100d9b8"
     },
     "about.html": {
       "source_page_sha256": "6990dd6989f01516411ce797a8e5c24b2769eaef105ffacb3d99b9618d4949b2",
@@ -108,7 +108,7 @@
     "assets/css/rehab-responsive.css": "405187999d9e2b7dddf0c5f47a0cda66b13002029bac733d329273d17132bbf5",
     "assets/css/rehabilitation.css": "f3f1fea6202903bb3472f1d823dbd873e907c145dcdb103a250bc72fffca62f3",
     "assets/css/request-staff.css": "db77e279941f3d94ed3c66676fe1537bcea53a78a4e72f4ad53fe1f205c6b0e5",
-    "assets/css/search-jobs.css": "7d20bc1596b3cbf4368c2b114c24dca86514c13e3894d891e93725abb0410a02",
+    "assets/css/search-jobs.css": "470f6103562e71ae4e8667370fa8d4fbe152d7adda4cf68ac560481e9a7d4d89",
     "assets/css/solutions-responsive.css": "1f5d121752f1dc8654354e36606c03698532cef8d9bf12f8126cd961d5948921",
     "assets/css/specialties-responsive.css": "f1499f6d21b206822b25a48d1b4072219a2f920ebf03806dd5b22ac556862dc2",
     "assets/css/specialties.css": "4e6eae880e187e35030111c32eef76717137b1abe4186423cb8cb82cec4b18b6",
@@ -124,7 +124,7 @@
     "assets/js/navigation-dropdowns.js": "53d90c3720300ff27162f27ce02c155c0b01cae856db4de7c6a2fb22a61f9bcb",
     "assets/js/navigation-menu.js": "a880e0fe96f1b3efdd91549ef5dd9aa6e81717a14f08fc12f8688ba75e7648c6",
     "assets/js/request-staff-1.js": "ff8b208b7d9076fda916c6d1ea483b416c61abac11044cd3d613de1eb35c7b9d",
-    "assets/js/search-jobs-3.js": "99122b671609b25dd2599ce23ae57650c47f8e953453a850e79c19581e36b453",
+    "assets/js/search-jobs-3.js": "94721a6e104c01fbf08b6088966ad0816033761871d1b86f4be7095926ffb4f4",
     "careers.html": "fb54fe190835abe41f16a9509348874171411877dd09880c2e8ed5af1e37dcc0",
     "index.html": "177ac5c89daf0697710f30cc2fb95dff76c4dc65fda517494ead7c625d78678b",
     "leadership.html": "52a650eee574528d148c7b36c627c72949299efd97f5fcba32fb0971c6e30667",
@@ -132,7 +132,7 @@
     "nursing-allied.html": "e8a965d23633095a49f5fe61739faab40c745f4a10cee624841ab716d4c47656",
     "rehabilitation.html": "557eab3243f9452983f80ca154daaa795dca2ee918fb44c18790fe82cf88e81e",
     "request-staff.html": "879c254f96c134d54b2c1bc02148c669ed61c4271ed6a9a94bcfc1da3a45e35b",
-    "search-jobs.html": "25a15d043d8fdad22fd13a6840fb6724bda3850b4fa91488b85f567c6488efd0",
+    "search-jobs.html": "dca9ff6595a9fcb4fe441484ef3623b4e3c74cbed10c85aa957b52650100d9b8",
     "specialties.html": "ca0d0842cb57b38952100a2aec02b0cbd92459e88576ca0156e2411695fa7860",
     "workforce-solutions.html": "8693ee55282b99944a92c66785e2f98f05e14fa035587598aee6c2cfd67cbf44"
   }
