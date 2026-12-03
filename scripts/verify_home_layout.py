@@ -66,7 +66,7 @@ with sync_playwright() as p:
             page.locator('#job-profession').select_option('Rehabilitation')
             page.locator('#job-location').fill('Washington')
             page.locator('.ats-search button').click()
-            page.wait_for_url('**/search-jobs.html?**')
+            page.wait_for_url(lambda u:'search-jobs' in u and 'division=' in u,wait_until='commit')
             row['job_search_handoff'] = page.url
             if 'division=Rehabilitation' not in page.url or 'location=Washington' not in page.url:
                 failures.append({'width':width,'issue':'Job-search filter handoff failed'})

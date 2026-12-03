@@ -80,7 +80,7 @@ def main():
                 page.locator('.final-side:first-child a.btn').click();page.wait_for_url('**/request-staff.html')
                 assert page.locator('#staffingRequestForm').count()==1
                 page.goto(url,wait_until='networkidle')
-                page.locator('.final-side:last-child a.btn').click();page.wait_for_url('**/search-jobs.html')
+                page.locator('.final-side:last-child a.btn').click();page.wait_for_url(lambda u:'search-jobs' in u,wait_until='commit')
                 row['menu_anchor_request_jobs']='passed'
             if width==1920:
                 for i,target in enumerate(DIVISIONS):
