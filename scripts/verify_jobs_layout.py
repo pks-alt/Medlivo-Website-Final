@@ -12,10 +12,10 @@ ROOT=Path(__file__).resolve().parents[1]
 WIDTHS=[320,360,375,390,540,768,820,1024,1040,1041,1100,1200,1280,1440,1920,2560,3440]
 PHOTO='assets/images/embedded/e70494b94f9f610e514f.webp'
 CONTRAST=(ROOT/'scripts/nursing_contrast_audit.js').read_text()
-FILES=['search-jobs.html','assets/css/search-jobs.css','assets/css/jobs-responsive.css','assets/js/search-jobs-3.js',PHOTO]
+FILES=['new-search-jobs.html','assets/css/search-jobs.css','assets/css/jobs-responsive.css','assets/js/search-jobs-3.js',PHOTO]
 
 def inline_html():
-    s=BeautifulSoup((ROOT/'search-jobs.html').read_text(),'html.parser')
+    s=BeautifulSoup((ROOT/'new-search-jobs.html').read_text(),'html.parser')
     for link in s.select('link[rel="stylesheet"]'):
         t=s.new_tag('style');t.string=(ROOT/link['href'].split('?')[0]).read_text();link.replace_with(t)
     for img in s.select('img[src]'):
@@ -40,7 +40,7 @@ def mock_jobs(page):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--base-url',default='http://127.0.0.1:8765/');ap.add_argument('--output-dir',required=True);ap.add_argument('--inline',action='store_true');ap.add_argument('--public',action='store_true');a=ap.parse_args()
     if a.inline and a.public:ap.error('Inline and public modes are mutually exclusive')
-    out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True);url=urljoin(a.base_url,'search-jobs.html');results=[];failures=[]
+    out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True);url=urljoin(a.base_url,'new-search-jobs.html');results=[];failures=[]
     if a.public:
         hashes=[]
         for name in FILES:

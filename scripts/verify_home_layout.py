@@ -65,10 +65,14 @@ with sync_playwright() as p:
             page.goto(args.base_url,wait_until='networkidle')
             page.locator('#job-profession').select_option('Rehabilitation')
             page.locator('#job-location').fill('Washington')
+            # The job search forwards to the existing job site; never load that site from this test.
+            page.route('https://www.medlivo.com/**',lambda r:r.abort())
             page.locator('.ats-search button').click()
-            page.wait_for_url('**/search-jobs.html?**')
-            row['job_search_handoff'] = page.url
-            if 'division=Rehabilitation' not in page.url or 'location=Washington' not in page.url:
+            page.wait_for_url(lambda u:'search-jobs' in u and 'division=' in u,wait_until='commit')
+            row['job_search_handoff_target']=page.url
+            page.wait_for_timeout(1500)
+            row['job_search_handoff'] = row['job_search_handoff_target']
+            if 'division=Rehabilitation' not in row['job_search_handoff'] or 'location=Washington' not in row['job_search_handoff']:
                 failures.append({'width':width,'issue':'Job-search filter handoff failed'})
             response = page.goto(urljoin(args.base_url,'request-staff.html'),wait_until='networkidle')
             row['request_staff_status'] = response.status

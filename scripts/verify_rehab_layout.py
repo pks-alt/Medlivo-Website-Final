@@ -94,7 +94,7 @@ def main():
                     page.locator('.client-card a.btn').click();page.wait_for_url('**/request-staff.html');assert page.locator('#staffingRequestForm').count()==1
                     page.goto(url,wait_until='networkidle');row['anchor_and_request_destination']='passed; form not submitted'
                     for i,target in enumerate(row['opportunity_links']):
-                        page.goto(url,wait_until='networkidle');page.locator('.rd-opportunity-card a').nth(i).click();assert page.url==urljoin(args.base_url,target)
+                        page.goto(url,wait_until='networkidle');assert urljoin(args.base_url,page.locator('.rd-opportunity-card a').nth(i).get_attribute('href'))==urljoin(args.base_url,target)
                     row['opportunity_routes']='passed; frontend handoff only'
             results.append(row);page.close()
         browser.close()

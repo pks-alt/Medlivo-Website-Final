@@ -1,5 +1,5 @@
 {
-  "build_id": "old-urls-stale-guard-20261202",
+  "build_id": "jobs-link-preview-20261202",
   "repository": "pks-alt/Medlivo-Website-Final",
   "source_policy": "One root version per page, all assets local. No runtime or ongoing build dependency on the old repository.",
   "initial_import_commit": "ec962a7bb7850cd6bfe7805664ca15a4261b508e",
@@ -56,7 +56,7 @@
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/search-jobs.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "0c0ac74faf78d3953c3a2708862adbcf7dce7d1329608e8af57170890a9e1ae7"
+      "sha256": "25a15d043d8fdad22fd13a6840fb6724bda3850b4fa91488b85f567c6488efd0"
     },
     "about.html": {
       "source_page_sha256": "6990dd6989f01516411ce797a8e5c24b2769eaef105ffacb3d99b9618d4949b2",
@@ -136,7 +136,7 @@
     "nursing-allied.html": "1ef484b367d787154fb22cba04325fc658f92a48cc9fbb795fdeb6190f1e1533",
     "rehabilitation.html": "0cfdba0a3a0ef311cf9ef7ad873a7e2ee54eff848b90fb9ae56aeae7833ca082",
     "request-staff.html": "b2f49720b0f773f964a34b969cf1e9dab8c7e152e1c3655a84b6a7c51ffc7757",
-    "search-jobs.html": "0c0ac74faf78d3953c3a2708862adbcf7dce7d1329608e8af57170890a9e1ae7",
+    "search-jobs.html": "25a15d043d8fdad22fd13a6840fb6724bda3850b4fa91488b85f567c6488efd0",
     "specialties.html": "b58083b51ec65c1995978be7a8c54cde2738181f7628138d9c3b5a06989d8ea1",
     "workforce-solutions.html": "3795accca5cef69e4191085864d9d41af6a090e9daa7335019f5b01aca9209c7"
   }

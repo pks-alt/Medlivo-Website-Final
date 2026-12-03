@@ -135,8 +135,8 @@ def main():
                     row['anchor_request_and_recruiter']='passed; recruiter mailto validated without sending'
             if width==1920 and not offline:
                 for i,target in enumerate(row['opportunity_links']):
-                    page.goto(url,wait_until='networkidle');page.locator('.position-card a').nth(i).click()
-                    assert page.url==urljoin(args.base_url,target)
+                    page.goto(url,wait_until='networkidle')
+                    assert urljoin(args.base_url,page.locator('.position-card a').nth(i).get_attribute('href'))==urljoin(args.base_url,target)
                 row['three_opportunity_destinations']='passed'
             results.append(row);page.close()
         browser.close()
