@@ -81,7 +81,7 @@
 /* Existing shared header and footer, aligned to this division's canvas. */
 .rehab-division .footer-main-minimal{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(40px,5vw,88px);padding:52px 0 44px}
 .rehab-division .footer-brard-minimal>p,.rehab-division .footer-col-minimal a{font-size:15px;line-height:1.65;color:#32475b}
-.rehab-division .footer-col-minimal h4{font-size:12px}
+.rehab-division .footer-col-minimal :is(h2,h4){font-size:12px}
 .rehab-division a:focus-visible,.rehab-division button:focus-visible{outline:3px solid #2671bf;outline-offset:5px}
 .rd-hero a:focus-visible,.rd-connect .client-card a:focus-visible{outline-color:#fff}
 /* Opaque caption and card surfaces avoid gradient-dependent readability. */

@@ -76,7 +76,7 @@ main>section{scroll-margin-top:104px}
 .final{padding:clamp(48px,3.8vw,68px) 0}
 .footer-main-minimal{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(40px,5vw,88px);padding:52px 0 44px}
 .footer-brand-minimal>p,.footer-col-minimal a{font-size:14px;line-height:1.65}
-.footer-col-minimal h4{font-size:11px}
+.footer-col-minimal :is(h2,h4){font-size:11px}
 .footer-contact-minimal a,.footer-contact-minimal span{font-size:13px}
 @media(min-width:1200px){
   .nav{height:86px;gap:28px}

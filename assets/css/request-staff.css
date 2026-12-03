@@ -117,7 +117,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdro
 .footer-contact-minimal{display:grid;gap:8px;margin-top:20px}
 .footer-contact-minimal a,.footer-contact-minimal span{font-size:13px;font-weight:700;color:#32475b}
 .footer-links-minimal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
-.footer-col-minimal h4{margin:0 0 15px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--navy)}
+.footer-col-minimal :is(h2,h4){margin:0 0 15px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--navy)}
 .footer-col-minimal a{display:block;margin:9px 0;font-size:15px;line-height:1.65;color:#32475b}
 .footer-col-minimal a:hover{color:var(--navy)}
 .footer-bottom-minimal{border-top:1px solid #dce3ee}

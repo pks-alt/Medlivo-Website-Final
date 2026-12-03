@@ -1,5 +1,5 @@
 {
-  "build_id": "2026-12-02-handoff",
+  "build_id": "2026-12-03-footer-headings",
   "repository": "pks-alt/Medlivo-Website-Final",
   "source_policy": "One root version per page, all assets local. No runtime or ongoing build dependency on the old repository.",
   "initial_import_commit": "ec962a7bb7850cd6bfe7805664ca15a4261b508e",
@@ -14,42 +14,42 @@
       "original_revision": "874b820c1b81d9233bb02ddda9a331734646aaf8",
       "original_path": "index.html",
       "selection": "19:58 PDT homepage V2, confirmed by FINAL_HOME_BUILD.md at 20:06",
-      "sha256": "357a3e00ea6dab8c1fa615ff1ec0c8de289e2884bee41cf3674c9960f93b2a87"
+      "sha256": "1589131f1f804d3482281f84257497e36fa35c91ee789d31d54314c96b0872e0"
     },
     "workforce-solutions.html": {
       "source_page_sha256": "5222fc2717bf3a614923b9bf4be872a73fa75cd65d5c73b38ebbf18ec989507d",
       "original_revision": "62134bf75c62a5b5b53c2c36ac6f13fc8be1b4dc",
       "original_path": "workforce-solutions-preview/index.html",
       "selection": "20:30 PDT polished Solutions, without repeated enterprise-program section",
-      "sha256": "3795accca5cef69e4191085864d9d41af6a090e9daa7335019f5b01aca9209c7"
+      "sha256": "5c8690aeb05ed798e8ada23b54f27c047cb89646b07be37c9a61a8acd724eab3"
     },
     "nursing-allied.html": {
       "source_page_sha256": "df60d64b1c550001b5c116bf45ff395894c15f21b68a58c8db379187475cd8cf",
       "original_revision": "794f81e033b74151d0c169185121bbcd500e8bb5",
       "original_path": "nursing-allied-preview/index.html",
       "selection": "Approved Nursing and Allied page with openings and final spacing pass",
-      "sha256": "1ef484b367d787154fb22cba04325fc658f92a48cc9fbb795fdeb6190f1e1533"
+      "sha256": "484e82c4c5701706a391f85fa7e974f59354c7d9b4f567fb5cf86fbbf43a5d57"
     },
     "rehabilitation.html": {
       "source_page_sha256": "882a045fa8eecbff20ee1b6e928d76eda0c1f466efca45d51023be1d3d6753c8",
       "original_revision": "038bc2a20b8dec869574edf12ca0fd7a9446f680",
       "original_path": "rehabilitation-preview.html",
       "selection": "Four editorial care-setting rows, combined post-acute and home-based care, openings",
-      "sha256": "0cfdba0a3a0ef311cf9ef7ad873a7e2ee54eff848b90fb9ae56aeae7833ca082"
+      "sha256": "44fd820dc869768bb4eeafb0f383d7342bbfad48fdd195f6c6700a29359feef5"
     },
     "request-staff.html": {
       "source_page_sha256": "618ae06b9868c06cecd30aeff4dee18b1dd3cbad480bb2b9add763f88de381b9",
       "original_revision": "780d3fc3bd125e5d1aae1960ed23f340e8c80b39",
       "original_path": "request-staff.html",
       "selection": "20:50 PDT dedicated request page aligned with final Medlivo design",
-      "sha256": "b2f49720b0f773f964a34b969cf1e9dab8c7e152e1c3655a84b6a7c51ffc7757"
+      "sha256": "4d81f14c23193f84655a84f3aa526521a63e45dbd831aed87f9f9ba69f68ac1f"
     },
     "locum-tenens.html": {
       "source_page_sha256": "b47e98d312a7bde40c8790258e810a4dd8bf30440d31bd651125e1cd6cc55663",
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/locum-tenens.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "1c678b2d38c4212b6a59014a7765415295dc29099731e5a4e8d295593fda2c94"
+      "sha256": "3101e80cfe7f2409c5a6513cf4bcb787ef3a84cf22a26222936fbeb384b913fb"
     },
     "search-jobs.html": {
       "source_page_sha256": "0797657fdf89de78133cf49cd433619814108cad90655c89799300a28e62e40e",
@@ -63,7 +63,7 @@
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/about.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "1567480533d5a4841036ae91b895903c455364c73851d7f9c9dc6c4d33cc0c77"
+      "sha256": "6c3d839c39260c7c946f913cdd695a76c632ef713148451b400669a5d636c7fe"
     },
     "leadership.html": {
       "source_page_sha256": "e9957bc55d8847d658fce0eb882e3f6cfd8631d53ab7bf3eca34df8a3f24d9a3",
@@ -84,35 +84,35 @@
       "original_revision": "8ad7bb331a03c987d0bcced4b2161dc90fd8f6f9",
       "original_path": "v2/specialties.html",
       "selection": "Preserved supporting page; no new design changes",
-      "sha256": "b58083b51ec65c1995978be7a8c54cde2738181f7628138d9c3b5a06989d8ea1"
+      "sha256": "c0a8f8a934618e9a3ff33c281e6a624a9073de6c8a398d000e8beaba36fd3c81"
     }
   },
   "files": {
-    "about.html": "1567480533d5a4841036ae91b895903c455364c73851d7f9c9dc6c4d33cc0c77",
+    "about.html": "6c3d839c39260c7c946f913cdd695a76c632ef713148451b400669a5d636c7fe",
     "assets/brand/apple-touch-icon.png": "2212fd7cefff0e5cceb1333392e6ac39878ecfa418aba08899028d42b4056a91",
     "assets/brand/favicon-32.png": "fe841165a7f687afc0d6ec27854cf2ef9878ea8da26573e922a24b15e39013a4",
     "assets/brand/medlivo-logo-transparent.png": "d4fa7637761277289f32829b7c58c300bfb128ffd0b75e89ecc7a4a052bc6717",
     "assets/brand/medlivo-logo.png": "a1ebff3756154b1ed8bdf1c50002012dd8650f8754117abdd1afe3e8eda5a445",
-    "assets/css/about.css": "738139c128aef1f7da2d01ad91c1338d2e676178e212afccadf23b4f7eebd1d3",
+    "assets/css/about.css": "655409dceef0e9b3673e361614a6831c73623f7f2a19df874f48bb53b89db121",
     "assets/css/contact.css": "20c9417d9d26a81f45857a716221bc8e035df191998613139ba3aee7ec4b711b",
     "assets/css/footer-shared.css": "c08bca9b48a657b2ddcf52066abe42346c117ba91c6341cfc59400eb6a665626",
-    "assets/css/home-responsive.css": "48baed5e6fb8fca7d45fb6a37012dc3d9a1a471877bb47416c2e96d9c880d711",
-    "assets/css/index.css": "5d2ac454f933d0e51ba7259cc2f3734fc740c190155d38fb34613b525a05865e",
-    "assets/css/jobs-responsive.css": "b41878f210f1475abd90962783b72e48e6541782747de80b3941475bc74ed0c2",
+    "assets/css/home-responsive.css": "9e7ba822dc55dd0cb2392738a177822f0cf4a0a40ea29aad248bc2ec6062764f",
+    "assets/css/index.css": "033bfe8bcaa7b07d97a7b85928ba2b401293a66ce3e4ae9d720524431b6efc7f",
+    "assets/css/jobs-responsive.css": "789d890072c742dd3d6f71a49c735e66eb42d2110e06c5e1bf9a2c759a6d44f1",
     "assets/css/legal.css": "a7b3f2637c6e747c57e0ab642f8356b803a74f4babe85e097b88f6c8df8ae1dc",
-    "assets/css/locum-responsive.css": "69228d37054ce30b60759a98b2cfa5169f9e736d279b5e8bd0efede20962ea74",
-    "assets/css/locum-tenens.css": "6d0e89e4d478284c2a67904578b04477b085046375d3df1ba30976a0fbeffdc6",
+    "assets/css/locum-responsive.css": "72af7a528ef89adbec7ccbaf2fb1905e2d57fdeec2b9a516e47d72a384a499b6",
+    "assets/css/locum-tenens.css": "b725689e3d05bbe99d9277b10aa454cc3ae32fd4a6d0cfb626bbab166121c46c",
     "assets/css/medlivo-agent.css": "cb91be204dba96256402005dfa2d6805947a4ad2848e6776e246d3c465c7c87a",
-    "assets/css/nursing-allied.css": "ed83466ef722af34f0af495821278136ce284eaf733e290a5433f05dadb2e46b",
-    "assets/css/nursing-responsive.css": "0152fc5dc527fc873094d65195923bf341db344796f4b4683bc549584da16ab8",
-    "assets/css/rehab-responsive.css": "8dc689fc0a9efef8b9033fa9183efa4699dee1a020ddcfbc18446f87a2f46136",
-    "assets/css/rehabilitation.css": "989a8651fddfa958ebe84fb12179740bd3f312ec85fa9145e0c81cb57c448f7a",
-    "assets/css/request-staff.css": "2f7cb77f3f704914cbd53c97cee56ddd6bacfb42c30c4078f4a7d0e3d038163c",
-    "assets/css/search-jobs.css": "e1fa1e78342fadf892d23dcaf8d7434a0713da2b05719298d1109da3414b32db",
-    "assets/css/solutions-responsive.css": "7b378935d43c6771feb21ac4940b1449cf9686b4115589566769ecd31c86bc06",
-    "assets/css/specialties-responsive.css": "07c295346a4c073917524ad0923698ab1237aaec1aa7eac7d52de20c0c92c4d9",
-    "assets/css/specialties.css": "1bcf770e2c21addbe0174f5468cecb8c46640009301917263df106d72221fcb1",
-    "assets/css/workforce-solutions.css": "4cdf11143932fb48825a5011db5625e05a9fcab8c28dc00cc6a7e1f1af3b562c",
+    "assets/css/nursing-allied.css": "8c2d092a8f35c10ed087389a312da42c00ae48ef1792b254099c6f21c20d233b",
+    "assets/css/nursing-responsive.css": "75cc2bd7189ef9ccfd8c33c26d725d11f52d952f326b69b1ef265efc692b2dfa",
+    "assets/css/rehab-responsive.css": "405187999d9e2b7dddf0c5f47a0cda66b13002029bac733d329273d17132bbf5",
+    "assets/css/rehabilitation.css": "e4597cac2a6f15cf6283045a0caaf273a73cf74002b929e0b52a53cec78eef1c",
+    "assets/css/request-staff.css": "db77e279941f3d94ed3c66676fe1537bcea53a78a4e72f4ad53fe1f205c6b0e5",
+    "assets/css/search-jobs.css": "e5559816ffdff0eb90bee7f5e5033e610c510129965b05753b2fdbb09118786b",
+    "assets/css/solutions-responsive.css": "1f5d121752f1dc8654354e36606c03698532cef8d9bf12f8126cd961d5948921",
+    "assets/css/specialties-responsive.css": "c8c7534c1cec199708314450437530c5d412cde6e35d80800459fe0b6fd3e392",
+    "assets/css/specialties.css": "94d6e2f231c2cf7238d49152aaed91fe64236c2d6cd21ea53241df1a06c70575",
+    "assets/css/workforce-solutions.css": "35cbd16f00ce621ea5cf94488a1866ca436ba5b7d7017b79a8e27f1e9fcad1b6",
     "assets/images/embedded/33c339dc14f5797409bd.webp": "33c339dc14f5797409bda40584735429f17d3dfb52dcacb547cc13905dcee2c2",
     "assets/images/embedded/40d75589766d58e62b17.webp": "40d75589766d58e62b17cb2a6760a3c7b8a98e48a5aa0503a4cb7e122872c318",
     "assets/images/embedded/9f75b4df158cf9800930.webp": "9f75b4df158cf980093043435ddcc76bdbcca3f9fd6a7fb65d39a36f11f75ff1",
@@ -125,14 +125,14 @@
     "assets/js/request-staff-1.js": "ff8b208b7d9076fda916c6d1ea483b416c61abac11044cd3d613de1eb35c7b9d",
     "assets/js/search-jobs-3.js": "99122b671609b25dd2599ce23ae57650c47f8e953453a850e79c19581e36b453",
     "careers.html": "fb54fe190835abe41f16a9509348874171411877dd09880c2e8ed5af1e37dcc0",
-    "index.html": "357a3e00ea6dab8c1fa615ff1ec0c8de289e2884bee41cf3674c9960f93b2a87",
+    "index.html": "1589131f1f804d3482281f84257497e36fa35c91ee789d31d54314c96b0872e0",
     "leadership.html": "52a650eee574528d148c7b36c627c72949299efd97f5fcba32fb0971c6e30667",
-    "locum-tenens.html": "1c678b2d38c4212b6a59014a7765415295dc29099731e5a4e8d295593fda2c94",
-    "nursing-allied.html": "1ef484b367d787154fb22cba04325fc658f92a48cc9fbb795fdeb6190f1e1533",
-    "rehabilitation.html": "0cfdba0a3a0ef311cf9ef7ad873a7e2ee54eff848b90fb9ae56aeae7833ca082",
-    "request-staff.html": "b2f49720b0f773f964a34b969cf1e9dab8c7e152e1c3655a84b6a7c51ffc7757",
+    "locum-tenens.html": "3101e80cfe7f2409c5a6513cf4bcb787ef3a84cf22a26222936fbeb384b913fb",
+    "nursing-allied.html": "484e82c4c5701706a391f85fa7e974f59354c7d9b4f567fb5cf86fbbf43a5d57",
+    "rehabilitation.html": "44fd820dc869768bb4eeafb0f383d7342bbfad48fdd195f6c6700a29359feef5",
+    "request-staff.html": "4d81f14c23193f84655a84f3aa526521a63e45dbd831aed87f9f9ba69f68ac1f",
     "search-jobs.html": "25a15d043d8fdad22fd13a6840fb6724bda3850b4fa91488b85f567c6488efd0",
-    "specialties.html": "b58083b51ec65c1995978be7a8c54cde2738181f7628138d9c3b5a06989d8ea1",
-    "workforce-solutions.html": "3795accca5cef69e4191085864d9d41af6a090e9daa7335019f5b01aca9209c7"
+    "specialties.html": "c0a8f8a934618e9a3ff33c281e6a624a9073de6c8a398d000e8beaba36fd3c81",
+    "workforce-solutions.html": "5c8690aeb05ed798e8ada23b54f27c047cb89646b07be37c9a61a8acd724eab3"
   }
 }

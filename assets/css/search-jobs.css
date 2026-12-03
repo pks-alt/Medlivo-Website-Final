@@ -877,7 +877,7 @@ header{
   grid-template-columns:repeat(4,1fr);
   gap:34px;
 }
-.footer-col h4{
+.footer-col :is(h2,h4){
   margin:0 0 17px;
   font-size:10px;
   font-weight:900;
@@ -1061,7 +1061,7 @@ header{
   grid-template-columns:repeat(4,1fr);
   gap:34px;
 }
-.footer-light .footer-col h4{
+.footer-light .footer-col :is(h2,h4){
   margin:3px 0 17px;
   font-size:10px;
   font-weight:900;
@@ -1204,7 +1204,7 @@ header{
   grid-template-columns:repeat(3,1fr);
   gap:44px;
 }
-.footer-col-minimal h4{
+.footer-col-minimal :is(h2,h4){
   margin:2px 0 17px;
   font-size:10px;
   font-weight:900;
